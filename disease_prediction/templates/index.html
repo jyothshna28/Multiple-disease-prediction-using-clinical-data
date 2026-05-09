@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Disease Prediction</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(rgba(0,0,50,0.8), rgba(0,0,50,0.8)),
+    url("{{ url_for('static', filename='images/bg.jpg') }}");
+    background-size: cover;
+    margin: 0;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    padding-top: 50px;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-weight: normal;
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+/* CARD STYLE */
+.card {
+    width: 220px;
+    height: 220px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    color: white;
+}
+
+/* IMAGE FULL COVER */
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* TEXT OVER IMAGE */
+.card h3 {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    background: rgba(0,0,0,0.6);
+}
+
+/* HOVER EFFECT */
+.card:hover {
+    transform: scale(1.08);
+    box-shadow: 0px 0px 20px rgba(255,255,255,0.4);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧠 Multiple Disease Prediction System</h1>
+<h2>Health is Wealth 💙</h2>
+
+<div class="cards">
+
+<a href="/heart" class="card">
+    <img src="{{ url_for('static', filename='images/heart.jpg') }}">
+    <h3>Heart Disease</h3>
+</a>
+
+<a href="/liver" class="card">
+    <img src="{{ url_for('static', filename='images/liver.jpg') }}">
+    <h3>Liver Disease</h3>
+</a>
+
+<a href="/diabetes" class="card">
+    <img src="{{ url_for('static', filename='images/diabetes.jpg') }}">
+    <h3>Diabetes</h3>
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

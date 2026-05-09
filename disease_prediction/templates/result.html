@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: url("{{ url_for('static', filename='images/bg.jpg') }}") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    padding-top: 50px;
+}
+
+.result-banner {
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* COLOR BASED ON RESULT */
+.success {
+    background: #2ecc71;
+}
+
+.danger {
+    background: #e74c3c;
+}
+
+.card {
+    background: rgba(0,0,0,0.7);
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+h2 {
+    color: #00d4ff;
+}
+
+ul {
+    line-height: 1.8;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #4da6ff;
+    border: none;
+    color: white;
+    border-radius: 5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- RESULT BOX -->
+<div class="result-banner 
+{% if 'No' in prediction %}success{% else %}danger{% endif %}">
+Prediction Result: {{ prediction }}
+</div>
+
+<!-- PRECAUTIONS -->
+<div class="card">
+<h2>Precautions:</h2>
+<ul>
+{% for p in precautions %}
+<li>{{ p }}</li>
+{% endfor %}
+</ul>
+</div>
+
+<!-- ROUTINES -->
+<div class="card">
+<h2>Daily Routine:</h2>
+<ul>
+{% for r in routines %}
+<li>{{ r }}</li>
+{% endfor %}
+</ul>
+</div>
+
+<!-- PRESCRIPTION -->
+<div class="card">
+<h2>Prescription:</h2>
+<ul>
+{% for pr in prescription %}
+<li>{{ pr }}</li>
+{% endfor %}
+</ul>
+</div>
+
+<center>
+<a href="/"><button>⬅ Back to Home</button></a>
+</center>
+
+</div>
+
+</body>
+</html>

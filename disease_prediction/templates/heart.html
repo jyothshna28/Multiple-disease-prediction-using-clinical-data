@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Heart Prediction</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(rgba(0,0,50,0.8), rgba(0,0,50,0.8)),
+    url("{{ url_for('static', filename='images/bg.jpg') }}");
+    background-size: cover;
+    margin: 0;
+    color: white;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    padding-top: 30px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-box {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.form-group {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+label {
+    width: 35%;
+    font-weight: bold;
+}
+
+input {
+    width: 60%;
+    padding: 12px;
+    background: #0a192f;
+    border: 1px solid #4da6ff;
+    border-radius: 6px;
+    color: white;
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: linear-gradient(45deg, #4da6ff, #0066cc);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: linear-gradient(45deg, #3399ff, #005bb5);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<h1>❤️ Heart Disease Prediction</h1>
+
+<form action="/predict_heart" method="post" class="form-box">
+
+<div class="form-group"><label>Age:</label><input name="a" placeholder="e.g 52"></div>
+<div class="form-group"><label>Sex (0=F,1=M):</label><input name="b" placeholder="0 or 1"></div>
+<div class="form-group"><label>Chest Pain (0-3):</label><input name="c" placeholder="0-3"></div>
+<div class="form-group"><label>Resting BP:</label><input name="d" placeholder="120"></div>
+<div class="form-group"><label>Cholesterol:</label><input name="e" placeholder="200"></div>
+<div class="form-group"><label>FBS:</label><input name="f" placeholder="0 or 1"></div>
+<div class="form-group"><label>Rest ECG:</label><input name="g" placeholder="0-2"></div>
+<div class="form-group"><label>Max Heart Rate:</label><input name="h" placeholder="150"></div>
+<div class="form-group"><label>Exercise Angina:</label><input name="i" placeholder="0 or 1"></div>
+<div class="form-group"><label>Oldpeak:</label><input name="j" placeholder="1.0"></div>
+<div class="form-group"><label>Slope:</label><input name="k" placeholder="0-2"></div>
+<div class="form-group"><label>CA:</label><input name="l" placeholder="0-3"></div>
+<div class="form-group"><label>Thal:</label><input name="m" placeholder="1-3"></div>
+
+<button type="submit">Predict</button>
+
+</form>
+</div>
+
+</body>
+</html>
